@@ -96,6 +96,8 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 .end h2{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.3em;margin:.8em 0 .7em;color:#fff3d2}
 .end p{font-size:.93em;line-height:1.85;color:#e9dfc6}
 .end .warm{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.18em;color:#fff3d2;margin-top:.9em;line-height:1.4;text-shadow:0 .05em .4em rgba(0,0,0,.6)}
+.credit{position:absolute;right:2em;bottom:1.9em;font-size:.74em;letter-spacing:.03em;color:#f3dfa6;text-shadow:0 0 .4em rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.9);white-space:nowrap}
+.end .btns{margin-bottom:2em}
 .end .from{margin-top:1.1em;font-size:1em;color:var(--gold2);font-weight:700}
 .end .btns{margin-top:auto;display:flex;gap:.6em;flex-wrap:wrap;justify-content:center;padding-bottom:.4em}
 .btn{font:inherit;font-size:.82em;font-weight:700;padding:.65em 1.15em;border-radius:99em;border:1px solid var(--gold);
@@ -382,7 +384,7 @@ for(let i=0;i<N;i++){
     <p>태초의 그 빛은 지금도 꺼지지 않았습니다.<br>이 성탄, 그 빛이 당신의 집과 마음을<br>환하게 비추기를 기도합니다.<br>기쁘고 복된 성탄 보내세요.</p>
     <div class="warm">예수님 한 분으로 충분합니다.</div>
     
-    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div>`;
+    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div><div class="credit">made in goodseed AI rab 오경근드림</div></div>`;
   else{const c=CH[i-1],ph=CONFIG.photos[i-1];
     front=`<div class="face front"><div class="scene">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.k}">${SCENES[i-1]()}</svg>`}</div>
     <div class="txt"><div class="kicker">${ORD[i-1]} 이야기 · ${c.k}</div><h2>${c.t}</h2><p>${c.b}</p><div class="ref">${c.ref}</div></div><div class="pno">${i} / ${N-1}</div></div>`;}
