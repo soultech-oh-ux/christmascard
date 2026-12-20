@@ -384,7 +384,7 @@ for(let i=0;i<N;i++){
     <p>태초의 그 빛은 지금도 꺼지지 않았습니다.<br>이 성탄, 그 빛이 당신의 집과 마음을<br>환하게 비추기를 기도합니다.<br>기쁘고 복된 성탄 보내세요.</p>
     <div class="warm">따뜻하고 행복한 성탄, 새해 되셔요</div>
     
-    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div><div class="credit">made in goodseed AI rab 오경근드림</div></div>`;
+    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div><div class="credit">made in goodseed AI rab</div></div>`;
   else{const c=CH[i-1],ph=CONFIG.photos[i-1];
     front=`<div class="face front"><div class="scene">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.k}">${SCENES[i-1]()}</svg>`}</div>
     <div class="txt"><div class="kicker">${ORD[i-1]} 이야기 · ${c.k}</div><h2>${c.t}</h2><p>${c.b}</p><div class="ref">${c.ref}</div></div><div class="pno">${i} / ${N-1}</div></div>`;}
