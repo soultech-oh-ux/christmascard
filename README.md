@@ -5,7 +5,7 @@
 ## 배포 (GitHub → Vercel)
 1. GitHub에서 새 저장소를 만들고 이 폴더의 `index.html`, `og.png`, `README.md`를 올립니다. (표지 그림은 `index.html` 안에 들어 있습니다.)
 2. vercel.com → Add New → Project → 방금 만든 저장소 Import → Framework Preset은 **Other** → Deploy.
-3. 배포 주소가 나오면 `index.html` 위쪽의 `og:image` 값을 `https://내주소.vercel.app/og.png` 로 바꿔 다시 올립니다. (카카오톡 미리보기 그림)
+3. 배포 주소: https://christmascard-delta.vercel.app (카카오톡 미리보기 그림 주소도 이 주소로 맞춰 두었습니다.)
 
 ## 고쳐 쓰기 (`index.html`의 CONFIG)
 - `youtubeId` : 배경 캐롤 영상 ID
