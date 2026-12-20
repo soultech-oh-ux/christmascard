@@ -62,6 +62,8 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 .cover h1{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.28em;letter-spacing:.06em;margin-top:1em;color:#fff3d2}
 .cover .sub{font-size:.86em;letter-spacing:.22em;color:var(--gold);margin-top:.7em}
 .cover{padding:0!important;background:#101c3c!important}
+.cto{position:absolute;left:0;right:0;top:43%;z-index:1;text-align:center;padding:0 1.2em;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.4em;line-height:1.4;color:#fff6dc;text-shadow:0 0 .35em rgba(6,12,34,.95),0 0 .8em rgba(6,12,34,.9),0 .06em .2em rgba(0,0,0,.8);pointer-events:none}
+.ctoto{font-family:'Great Vibes','Nanum Myeongjo',cursive;font-weight:400;font-size:1.5em;color:#f3d98f;margin-right:.3em;vertical-align:-.05em}
 .cimg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover .tap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;margin-bottom:.5em;font:inherit;border:0;cursor:pointer;font-size:.98em;padding:.7em 1.5em;border-radius:99em;color:var(--wine2);font-weight:700;
   background:linear-gradient(180deg,#f7e6b4,#d8b46a);box-shadow:0 0 0 0 rgba(247,230,180,.6);animation:pulse 2s infinite}
@@ -377,11 +379,12 @@ const q=new URLSearchParams(location.search);
 let FROM=(q.get('from')||CONFIG.from||'').slice(0,20), TO=(q.get('to')||CONFIG.to||'').slice(0,20);
 const book=document.getElementById('book'), N=CH.length+2, leaves=[];
 const backHTML=i=>i<CH.length
-  ? `<div class="backin">${i===0?'<div class="to">To.</div><div class="small" style="margin:0 0 2.2em" data-to></div>':starOrn}<div class="big">${CH[i].line}</div><div class="small">${CH[i].ref}</div></div>`
+  ? `<div class="backin">${starOrn}<div class="big">${CH[i].line}</div><div class="small">${CH[i].ref}</div></div>`
   : `<div class="backin">${starOrn}<div class="big">하늘에는 영광,<br>땅에는 평화</div><div class="small">누가복음 2장</div></div>`;
 for(let i=0;i<N;i++){
   const leaf=document.createElement('div');leaf.className='leaf';let front;
   if(i===0) front=`<div class="face front cover"><img class="cimg" src="${COVER_IMG}" alt="Merry Christmas">
+    <div class="cto"><span class="ctoto">To.</span><span data-to></span></div>
     <button class="tap" id="open">♪ 눌러서 카드 열기</button></div>`;
   else if(i===N-1) front=`<div class="face front end"><div class="frame"></div>${coverStar}<div class="script">Merry Christmas</div>
     <h2>그리고, 오늘 당신에게</h2>
