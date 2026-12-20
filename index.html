@@ -33,10 +33,10 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 .book{position:relative;width:var(--pw);height:var(--ph);font-size:calc(var(--pw)/25);
   transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.3,1)}
 .book::after{content:"";position:absolute;left:4%;right:4%;bottom:-5%;height:8%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);transform:translateZ(-20px)}
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);transform:translateZ(-1px)}
 .leaf{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:left center;transform-style:preserve-3d;cursor:pointer;
-  transition:transform .95s cubic-bezier(.3,.1,.3,1);transform:translateZ(calc(var(--i)*-.5px)) rotateY(0deg)}
-.leaf.flipped{transform:translateZ(calc((var(--i) - 13)*.5px)) rotateY(-180deg)}
+  transition:transform .95s cubic-bezier(.3,.1,.3,1);transform:rotateY(0deg)}
+.leaf.flipped{transform:rotateY(-180deg)}
 .leaf.off{display:none}
 .face{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
   background:linear-gradient(100deg,var(--paper2) 0%,var(--paper) 9%,var(--paper) 100%);
@@ -104,8 +104,8 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 .end p{font-size:.93em;line-height:1.85;color:#e9dfc6}
 .end .warm{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.18em;color:#fff3d2;margin-top:.9em;line-height:1.4;text-shadow:0 .05em .4em rgba(0,0,0,.6)}
 .credit{position:absolute;right:1.2em;bottom:.9em;font-size:.74em;letter-spacing:.03em;color:#f3dfa6;text-shadow:0 0 .4em rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.9);white-space:nowrap}
-.ytl{position:absolute;left:0;right:0;top:41%;text-align:center;font-size:1.05em;font-weight:700;color:#fff3d2;text-shadow:0 0 .5em rgba(0,0,0,.9)}
-.ytl a{color:#f7d98a;text-decoration:underline;text-underline-offset:.22em;padding:.3em .1em}
+.ytl{z-index:3;position:absolute;left:0;right:0;top:41%;text-align:center;font-size:1.05em;font-weight:700;color:#fff3d2;text-shadow:0 0 .5em rgba(0,0,0,.9)}
+.ytl a{position:relative;z-index:3;cursor:pointer;-webkit-tap-highlight-color:rgba(247,217,138,.35);color:#f7d98a;text-decoration:underline;text-underline-offset:.22em;padding:.3em .1em}
 .end .from{margin-top:1.1em;font-size:1em;color:var(--gold2);font-weight:700}
 .end .btns{margin-top:auto;display:flex;gap:.6em;flex-wrap:wrap;justify-content:center;padding-bottom:.4em}
 .btn{font:inherit;font-size:.82em;font-weight:700;padding:.65em 1.15em;border-radius:99em;border:1px solid var(--gold);
@@ -146,6 +146,12 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 #dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 #dlg .row button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:99em;border:1px solid #a5762f;background:transparent;color:#6d1b29;cursor:pointer}
 #dlg .row .ok{background:#6d1b29;color:#f7e6b4;border-color:#6d1b29}
+#linkbox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:21;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.72);padding:20px}
+#linkbox.show{display:flex}
+.lbin{width:min(340px,100%);background:#f7f0e1;border-radius:14px;padding:20px;color:#2b2320;font-size:14px;text-align:center}
+.lbin p{margin-bottom:12px;line-height:1.6}
+.lbin input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9b48a;border-radius:8px;background:#fff;-webkit-user-select:text;user-select:text}
+.lbin button{margin-top:14px;font:inherit;font-size:14px;font-weight:700;padding:9px 22px;border-radius:99em;border:0;background:#6d1b29;color:#f7e6b4;cursor:pointer}
 #toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);z-index:9;background:#f7e6b4;color:#3a1a1f;font-size:13px;
   padding:9px 16px;border-radius:99em;transition:transform .4s;font-weight:700}
 #toast.show{transform:translate(-50%,0)}
@@ -196,12 +202,14 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
   <label for="inTo">받는 사람</label><input id="inTo" maxlength="20" autocomplete="off" placeholder="예: 소중한 당신께">
   <div class="row"><button type="button" id="dlgNo">취소</button><button class="ok" type="submit">바꿔서 보내기</button></div>
 </form></div>
+<div id="linkbox"><div class="lbin"><p id="linkmsg">아래 주소를 길게 눌러 복사하세요.</p><input id="linkin" readonly><button id="linkx">닫기</button></div></div>
 <div id="toast"></div>
 
 <script>
 /* ================= 설정: 여기만 고치면 됩니다 ================= */
 const CONFIG = {
-  youtubeId: 'bfm2YImGMmc',     // 배경 캐롤 유튜브 영상 ID
+  youtubeId: 'bfm2YImGMmc',
+  youtubeLink: 'https://www.youtube.com/watch?v=bfm2YImGMmc&list=RDbfm2YImGMmc&start_radio=1', // '유튜브로 직접 듣기' 링크     // 배경 캐롤 유튜브 영상 ID
   from: '오경근',                // 보내는 사람 (주소 뒤에 ?from=이름 으로도 바꿀 수 있음)
   to: '소중한 당신께',           // 받는 사람 (주소 뒤에 ?to=이름 으로도 바꿀 수 있음)
   // 직접 가진 사진을 쓰려면 images 폴더에 넣고 경로를 적으세요. 비워 두면 그림이 나옵니다.
@@ -389,7 +397,7 @@ for(let i=0;i<N;i++){
     <button class="tap" id="open">♪ 눌러서 카드 열기</button></div>`;
   else if(i===N-1) front=`<div class="face front end"><div class="scene full"><svg viewBox="0 -286 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="마구간의 아기 예수와 목자들, 동방박사">${COVER()}</svg></div>
     <div class="endin"><div class="script">Merry Christmas</div><div class="warm">따뜻하고 행복한 성탄, 새해 되셔요</div>
-    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div><div class="ytl">캐롤 <a id="ytlink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${CONFIG.youtubeId}">유투브</a>로 직접 듣기</div><div class="credit">made in goodseed AI rab</div></div>`;
+    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div><div class="ytl">캐롤 <a id="ytlink" href="https://www.youtube.com/watch?v=${CONFIG.youtubeId}">유투브</a>로 직접 듣기</div><div class="credit">made in goodseed AI rab</div></div>`;
   else{const c=CH[i-1],ph=CONFIG.photos[i-1],k=i-1;
     front=`<div class="face front pic"><div class="scene full">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 -306 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${c.k}"><rect y="-308" width="400" height="310" fill="${TOP[k]}"/>${NOSTAR.includes(k)?'':`<g transform="translate(0 -306)">${stars(90,200+k,300)}</g>`}${SCENES[k]()}</svg>`}</div>
     <h2 class="ptitle">${c.t}</h2></div>`;}
@@ -434,12 +442,19 @@ stage.addEventListener('click',e=>{if(swiped){swiped=false;return}if(e.target.cl
 stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
   if(cur>0&&Math.abs(dx)>45){swiped=true;go(cur+(dx<0?1:-1));setTimeout(()=>swiped=false,400)}},{passive:true});
-addEventListener('keydown',e=>{if(e.repeat)return;if(dlg.classList.contains('show')){if(e.key==='Escape')dlg.classList.remove('show');return}if((e.key==='ArrowRight'||e.key===' ')&&cur>0)go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('keydown',e=>{if(e.repeat)return;if(dlg.classList.contains('show')||document.getElementById('linkbox').classList.contains('show')){if(e.key==='Escape')dlg.classList.remove('show');return}if((e.key==='ArrowRight'||e.key===' ')&&cur>0)go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 document.getElementById('open').onclick=e=>{e.stopPropagation();go(1)};
 document.getElementById('again').onclick=e=>{e.stopPropagation();go(0)};
-async function doShare(){const url=location.href;
-  try{if(navigator.share){await navigator.share({title:'성탄 카드가 도착했어요',text:'캐롤과 함께 열어 보는 성탄 카드',url})}
-      else{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 카톡에 붙여 넣으세요')}}catch(_){}}
+function copyText(t){let ok=false; // 카카오톡 등 앱 내 브라우저에서도 되는 복사 방식
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px;-webkit-user-select:text;user-select:text';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');document.body.removeChild(ta)}catch(_){}
+  return ok}
+async function doShare(){const url=location.href.split('#')[0];let ok=copyText(url);
+  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(url);ok=true}catch(_){}}
+  if(ok)toast('주소를 복사했어요. 카톡에 붙여 넣으세요');
+  else{const lb=document.getElementById('linkbox'),li=document.getElementById('linkin');li.value=url;lb.classList.add('show');li.focus();li.select()}}
+document.getElementById('linkx').onclick=()=>document.getElementById('linkbox').classList.remove('show');
 document.getElementById('share').onclick=e=>{e.stopPropagation();doShare()};
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 settle();vis([]);
@@ -455,7 +470,7 @@ window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{
   events:{onReady:()=>{ready=true;if(want)play()},
     onStateChange:e=>{playing=e.data===1;mbtn.classList.toggle('on',playing);
       if(playing){ybox.classList.add('min');yhint.classList.remove('show');clearTimeout(chk)} if(e.data===0)player.playVideo()},
-    onError:()=>{clearTimeout(chk);yhint.classList.remove('show');ymsg.innerHTML='이 영상은 여기서 바로 재생되지 않아요. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+CONFIG.youtubeId+'">유튜브에서 캐롤 듣기 ♪</a>';ybox.classList.remove('min')}}})};
+    onError:()=>{clearTimeout(chk);yhint.classList.remove('show');ymsg.innerHTML='이 영상은 여기서 바로 재생되지 않아요. <a href="https://www.youtube.com/watch?v='+CONFIG.youtubeId+'">유튜브에서 캐롤 듣기 ♪</a>';ybox.classList.remove('min')}}})};
 const cmd=f=>{try{yfr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*')}catch(_){}};
 function play(){ // 클릭과 같은 순간에 재생 명령을 보냅니다
   cmd('unMute');cmd('playVideo');
@@ -466,6 +481,7 @@ mbtn.onclick=e=>{e.stopPropagation();
   if(playing){want=false;cmd('pauseVideo')}else{want=true;play()}};
 ybox.querySelector('.x').onclick=()=>ybox.classList.add('min');
 const yhint=document.getElementById('ythint');yhint.onclick=e=>{e.stopPropagation();yhint.classList.remove('show');ybox.classList.remove('min')};
+document.getElementById('ytlink').href=CONFIG.youtubeLink;
 document.getElementById('ytlink').onclick=e=>{e.stopPropagation();want=false;cmd('pauseVideo')}; // 유튜브로 넘어갈 때 배경 캐롤은 멈춤
 
 /* ---------- 눈 ---------- */
