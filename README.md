@@ -18,3 +18,11 @@
 ## 두 가지 판
 - `index.html` : 제목과 그림만 있는 판 (배포되는 카드)
 - `index-with-text.html` : 본문 글이 있는 판. 이쪽을 쓰려면 파일 이름을 `index.html`로 바꿔 올리세요.
+
+## 다른 언어판
+- 영어: https://christmascard-delta.vercel.app/en
+- 네팔어: https://christmascard-delta.vercel.app/ne
+- 우즈베크어: https://christmascard-delta.vercel.app/uz
+- 베트남어: https://christmascard-delta.vercel.app/vi
+
+각 언어판은 `en/`, `ne/`, `uz/`, `vi/` 폴더의 `index.html`입니다. 한국어 `index.html`을 바탕으로 문구만 바꿔 만든 것입니다.
