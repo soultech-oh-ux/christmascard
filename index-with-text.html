@@ -376,7 +376,7 @@ const coverStar=`<svg class="cstar" viewBox="0 0 200 150"><circle class="glowp" 
 
 /* ---------- 책 만들기 ---------- */
 const q=new URLSearchParams(location.search);
-let FROM=(q.get('from')||CONFIG.from||'').slice(0,20), TO=(q.get('to')||CONFIG.to||'').slice(0,20);
+let FROM=(q.get('from')||CONFIG.from||'').slice(0,20), TO=(q.get('to')||'').trim().slice(0,20); // 주소에 ?to=이름 이 있을 때만 표지에 표시
 const book=document.getElementById('book'), N=CH.length+2, leaves=[];
 const backHTML=i=>i<CH.length
   ? `<div class="backin">${starOrn}<div class="big">${CH[i].line}</div><div class="small">${CH[i].ref}</div></div>`
@@ -399,15 +399,16 @@ for(let i=0;i<N;i++){
   leaf.style.setProperty('--i',i);book.appendChild(leaf);leaves.push(leaf);
 }
 function names(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent=TO);
+  document.querySelectorAll('.cto').forEach(e=>e.style.display=TO?'':'none');
   document.querySelectorAll('[data-from]').forEach(e=>e.textContent=FROM?FROM+' 드림':'');}
 names();
 const dlg=document.getElementById('dlg'),inFrom=document.getElementById('inFrom'),inTo=document.getElementById('inTo');
 const rn=document.getElementById('rename');if(rn)rn.onclick=e=>{e.stopPropagation();inFrom.value=FROM;inTo.value=TO;dlg.classList.add('show');inFrom.focus()};
 document.getElementById('dlgNo').onclick=()=>dlg.classList.remove('show');
 dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('show')};
-document.getElementById('dlgf').onsubmit=e=>{e.preventDefault();FROM=inFrom.value.trim().slice(0,20);TO=inTo.value.trim().slice(0,20)||CONFIG.to;names();
+document.getElementById('dlgf').onsubmit=e=>{e.preventDefault();FROM=inFrom.value.trim().slice(0,20);TO=inTo.value.trim().slice(0,20);names();
   const u=new URL(location.href);FROM?u.searchParams.set('from',FROM):u.searchParams.delete('from');
-  TO!==CONFIG.to?u.searchParams.set('to',TO):u.searchParams.delete('to');
+  TO?u.searchParams.set('to',TO):u.searchParams.delete('to');
   try{history.replaceState(null,'',u)}catch(_){}
   dlg.classList.remove('show');doShare()};
 
