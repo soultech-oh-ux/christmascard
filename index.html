@@ -381,7 +381,7 @@ for(let i=0;i<N;i++){
   if(i===0) front=`<div class="face front cover"><img class="cimg" src="${COVER_IMG}" alt="Merry Christmas">
     <button class="tap" id="open">♪ 눌러서 카드 열기</button></div>`;
   else if(i===N-1) front=`<div class="face front end"><div class="scene full"><svg viewBox="0 -286 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="마구간의 아기 예수와 목자들, 동방박사">${COVER()}</svg></div>
-    <div class="endin"><div class="script">Merry Christmas</div><div class="warm">예수님 한 분으로 충분합니다.</div>
+    <div class="endin"><div class="script">Merry Christmas</div><div class="warm">따뜻하고 행복한 성탄, 새해 되셔요</div>
     <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div><div class="credit">made in goodseed AI rab 오경근드림</div></div>`;
   else{const c=CH[i-1],ph=CONFIG.photos[i-1],k=i-1;
     front=`<div class="face front pic"><div class="scene full">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 -306 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${c.k}"><rect y="-308" width="400" height="310" fill="${TOP[k]}"/>${NOSTAR.includes(k)?'':`<g transform="translate(0 -306)">${stars(90,200+k,300)}</g>`}${SCENES[k]()}</svg>`}</div>
