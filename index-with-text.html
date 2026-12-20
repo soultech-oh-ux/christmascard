@@ -380,8 +380,8 @@ for(let i=0;i<N;i++){
   else if(i===N-1) front=`<div class="face front end"><div class="frame"></div>${coverStar}<div class="script">Merry Christmas</div>
     <h2>그리고, 오늘 당신에게</h2>
     <p>태초의 그 빛은 지금도 꺼지지 않았습니다.<br>이 성탄, 그 빛이 당신의 집과 마음을<br>환하게 비추기를 기도합니다.<br>기쁘고 복된 성탄 보내세요.</p>
-    <div class="warm">따뜻한 연말연초 되세요</div>
-    <div class="from" data-from></div><button class="lnk" id="rename">✎ 이름 바꿔서 보내기</button>
+    <div class="warm">예수님 한 분으로 충분합니다.</div>
+    
     <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div>`;
   else{const c=CH[i-1],ph=CONFIG.photos[i-1];
     front=`<div class="face front"><div class="scene">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.k}">${SCENES[i-1]()}</svg>`}</div>
@@ -393,7 +393,7 @@ function names(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent
   document.querySelectorAll('[data-from]').forEach(e=>e.textContent=FROM?FROM+' 드림':'');}
 names();
 const dlg=document.getElementById('dlg'),inFrom=document.getElementById('inFrom'),inTo=document.getElementById('inTo');
-document.getElementById('rename').onclick=e=>{e.stopPropagation();inFrom.value=FROM;inTo.value=TO;dlg.classList.add('show');inFrom.focus()};
+const rn=document.getElementById('rename');if(rn)rn.onclick=e=>{e.stopPropagation();inFrom.value=FROM;inTo.value=TO;dlg.classList.add('show');inFrom.focus()};
 document.getElementById('dlgNo').onclick=()=>dlg.classList.remove('show');
 dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('show')};
 document.getElementById('dlgf').onsubmit=e=>{e.preventDefault();FROM=inFrom.value.trim().slice(0,20);TO=inTo.value.trim().slice(0,20)||CONFIG.to;names();
