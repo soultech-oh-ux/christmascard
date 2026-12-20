@@ -82,7 +82,7 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 /* 왼쪽(뒷면) */
 .backin{position:absolute;inset:1.2em;border:1px solid rgba(165,118,47,.4);border-radius:.4em;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:2em 1.8em}
-.backin svg{width:4em;height:4em}
+.backin svg{width:2.6em;height:2.6em;margin-bottom:1.4em}
 .backin .big{font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:1.32em;line-height:1.7;color:#3a1a1f}
 .backin .small{font-size:.76em;letter-spacing:.2em;color:#a5762f;margin-top:1.6em}
 .backin .to{font-family:'Great Vibes',cursive;font-size:2em;color:#8a2434;margin-bottom:.6em}
@@ -90,11 +90,7 @@ body{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK
 /* 마지막 쪽 */
 .end{background:radial-gradient(120% 80% at 50% 25%,#22366e 0%,#14224a 50%,#0a1126 100%)!important;color:#f4ead2;
   display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.4em 2em 2em}
-.end{padding:0!important}
-.endin{position:relative;display:flex;flex-direction:column;align-items:center;padding:2.6em 1.4em 0}
-.end .btns{margin-top:1.3em!important}
-.end .btn{background:rgba(8,14,36,.55)}.end .btn.fill{background:linear-gradient(180deg,#f7e6b4,#d8b46a)}
-.end svg.cstar{width:46%;overflow:visible}
+.end svg.cstar{width:38%;overflow:visible}
 .end .script{font-size:2.6em;white-space:nowrap}
 .end h2{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.3em;margin:.8em 0 .7em;color:#fff3d2}
 .end p{font-size:.93em;line-height:1.85;color:#e9dfc6}
@@ -373,17 +369,22 @@ const coverStar=`<svg class="cstar" viewBox="0 0 200 150"><circle class="glowp" 
 const q=new URLSearchParams(location.search);
 let FROM=(q.get('from')||CONFIG.from||'').slice(0,20), TO=(q.get('to')||CONFIG.to||'').slice(0,20);
 const book=document.getElementById('book'), N=CH.length+2, leaves=[];
-const backHTML=i=>`<div class="backin">${i===0?'<div class="to">To.</div><div class="small" style="margin:0 0 2.2em" data-to></div>':''}${starOrn}</div>`;
+const backHTML=i=>i<CH.length
+  ? `<div class="backin">${i===0?'<div class="to">To.</div><div class="small" style="margin:0 0 2.2em" data-to></div>':starOrn}<div class="big">${CH[i].line}</div><div class="small">${CH[i].ref}</div></div>`
+  : `<div class="backin">${starOrn}<div class="big">하늘에는 영광,<br>땅에는 평화</div><div class="small">누가복음 2장</div></div>`;
 for(let i=0;i<N;i++){
   const leaf=document.createElement('div');leaf.className='leaf';let front;
   if(i===0) front=`<div class="face front cover"><img class="cimg" src="${COVER_IMG}" alt="Merry Christmas">
     <button class="tap" id="open">♪ 눌러서 카드 열기</button></div>`;
-  else if(i===N-1) front=`<div class="face front end"><div class="scene full"><svg viewBox="0 -286 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="마구간의 아기 예수와 목자들, 동방박사">${COVER()}</svg></div>
-    <div class="endin"><div class="script">Merry Christmas</div><div class="warm">따뜻한 연말연초 되세요</div><div class="from" data-from></div><button class="lnk" id="rename">✎ 이름 바꿔서 보내기</button>
-    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div></div>`;
-  else{const c=CH[i-1],ph=CONFIG.photos[i-1],k=i-1;
-    front=`<div class="face front pic"><div class="scene full">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 -306 400 606" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${c.k}"><rect y="-308" width="400" height="310" fill="${TOP[k]}"/>${NOSTAR.includes(k)?'':`<g transform="translate(0 -306)">${stars(90,200+k,300)}</g>`}${SCENES[k]()}</svg>`}</div>
-    <h2 class="ptitle">${c.t}</h2></div>`;}
+  else if(i===N-1) front=`<div class="face front end"><div class="frame"></div>${coverStar}<div class="script">Merry Christmas</div>
+    <h2>그리고, 오늘 당신에게</h2>
+    <p>태초의 그 빛은 지금도 꺼지지 않았습니다.<br>이 성탄, 그 빛이 당신의 집과 마음을<br>환하게 비추기를 기도합니다.<br>기쁘고 복된 성탄 보내세요.</p>
+    <div class="warm">따뜻한 연말연초 되세요</div>
+    <div class="from" data-from></div><button class="lnk" id="rename">✎ 이름 바꿔서 보내기</button>
+    <div class="btns"><button class="btn" id="again">처음부터 다시 보기</button><button class="btn fill" id="share">이 카드 전하기</button></div></div>`;
+  else{const c=CH[i-1],ph=CONFIG.photos[i-1];
+    front=`<div class="face front"><div class="scene">${ph?`<img src="${ph}" alt="${c.k}">`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.k}">${SCENES[i-1]()}</svg>`}</div>
+    <div class="txt"><div class="kicker">${ORD[i-1]} 이야기 · ${c.k}</div><h2>${c.t}</h2><p>${c.b}</p><div class="ref">${c.ref}</div></div><div class="pno">${i} / ${N-1}</div></div>`;}
   leaf.innerHTML=front+(i<N-1?`<div class="face back">${backHTML(i)}</div>`:'');
   book.appendChild(leaf);leaves.push(leaf);
 }
